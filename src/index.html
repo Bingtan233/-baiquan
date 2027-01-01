@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- 源码模板：请构建后使用根目录 index.html（npm run build），不要直接把本文件当成品打开。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101713">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="白砚山 · 斗法录：八位侠客化作灵珠，在玄玉试剑台上演联赛与淘汰赛。WebGL2 实时渲染、HDR 泛光与全程序化粒子。">
+<title>白砚山 · 斗法录 — 灵珠重制</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop stop-color='%23d9a970'/%3E%3Cstop offset='.55' stop-color='%23684e43'/%3E%3Cstop offset='1' stop-color='%23101b18'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)' stroke='%23e3b47d' stroke-width='2'/%3E%3Cpath d='M32 13c5 8 8 11 17 16-9 5-12 8-17 20-5-12-8-15-17-20 9-5 12-8 17-16Z' fill='%23fff0d5' fill-opacity='.72'/%3E%3C/svg%3E">
+<!-- APP_CSS -->
+</head>
+<body>
+<div class="boot-screen" id="boot-screen" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-orb" aria-hidden="true"><i></i></div>
+    <span class="boot-eyebrow">白砚山 · 武林大会</span>
+    <h1>白砚斗法录</h1>
+    <p class="boot-status" id="boot-status">磨墨、点灯、暖玉台…</p>
+    <p class="boot-tip">首次进入会现场推演百余场对决，约需两三秒。</p>
+    <p class="boot-error" id="boot-error" hidden></p>
+  </div>
+</div>
+<noscript><div class="noscript">本页面需要启用 JavaScript 才能观战。</div></noscript>
+
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="#top" aria-label="白砚山大会首页"><span class="seal">白砚</span><span>白砚山<small>武林大会</small></span></a>
+    <nav aria-label="页面导航"><a class="atlas-nav" href="#roster">侠客六维图</a><a href="#arena-section">观战</a></nav>
+    <span class="season"><i></i> 八人论武</span>
+  </div>
+</header>
+
+<main class="shell" id="top">
+  <section id="roster" class="roster-section" aria-labelledby="atlas-title">
+    <div class="section-head">
+      <h1 id="atlas-title">侠客六维图</h1>
+      <span>点图查看数值、经历和招式</span>
+    </div>
+    <div id="roster-grid"></div>
+
+    <section class="atlas-comparison card" id="atlas-compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">六维对照</h2>
+        <span>选两人叠图比较</span>
+      </div>
+      <div class="atlas-controls">
+        <label>实线<select id="atlas-left"></select></label>
+        <label>虚线<select id="atlas-right"><option value="">单人查看</option></select></label>
+      </div>
+      <div class="atlas-compare-layout">
+        <canvas id="atlas-comparison-canvas" aria-hidden="true"></canvas>
+        <div id="atlas-metrics" class="atlas-table" aria-live="polite"></div>
+      </div>
+      <details class="atlas-method">
+        <summary>分数怎么算</summary>
+        <ul>
+          <li>气血、劲力和身法取自当前版的基础属性。</li>
+          <li>爆发取每场最高 1 秒伤害的平均值。控场按每 20 秒范围招式、叠层、控场及挡招次数计算。续航是每 20 秒实际回复的气血。</li>
+          <li>样本为 1,344 场双人对决，每组 48 场并交替出生侧。雷达图各轴使用固定刻度，表格保留原值。</li>
+        </ul>
+      </details>
+    </section>
+  </section>
+
+  <div class="intro" id="arena-section">
+    <div>
+      <p class="eyebrow"><span></span> 白砚山 · 试剑台</p>
+      <h2 class="arena-title">白砚斗法录</h2>
+      <p class="sub">八位侠客主客场循环，积分前八进入淘汰赛。<span class="tech-pill">灵珠重制 · WebGL2</span></p>
+    </div>
+    <div class="actions">
+      <button id="open-sparring" class="secondary" type="button">两人试招</button>
+      <button id="shuffle" class="secondary" type="button">新赛季</button>
+      <button id="original" class="secondary" type="button" hidden>重看首届</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="main-col">
+      <section class="fight card" aria-label="擂台">
+        <div class="fight-head">
+          <strong id="round-title">联赛揭幕战</strong>
+          <div class="fight-badges">
+            <span class="render-badge">WEBGL2 · HDR</span>
+            <span class="status" id="fight-status">候场</span>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="hud">
+            <div id="left-hud" class="side"></div>
+            <div class="versus" aria-hidden="true">对</div>
+            <div id="right-hud" class="side right"></div>
+          </div>
+          <div class="arena-shell" id="arena-shell">
+            <canvas id="arena" width="960" height="600" role="img" aria-label="两名侠客化为灵珠，持兵刃在玄玉擂台交战"></canvas>
+            <canvas id="arena-overlay" aria-hidden="true"></canvas>
+            <div class="scene-caption" id="scene-caption"></div>
+            <div class="render-note" id="render-note" hidden>当前浏览器未启用 WebGL2，已切换至兼容渲染</div>
+          </div>
+        </div>
+        <div class="console">
+          <div class="buttons">
+            <button id="play" class="primary" type="button">开擂</button>
+            <button id="skip" class="secondary" type="button">结算本场</button>
+            <button id="export-mp4" class="secondary" type="button">导出 MP4</button>
+            <button id="cancel-export" class="secondary" type="button" hidden>取消导出</button>
+            <a id="save-replay" class="secondary" hidden>保存 MP4</a>
+          </div>
+          <div class="speed">
+            <button id="sound" class="secondary icon-text" type="button" aria-pressed="false">音效 关</button>
+            <label for="speed">速度</label>
+            <select id="speed">
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+        </div>
+        <div class="timeline" aria-label="逐帧回看">
+          <button class="secondary" id="prev-frame" type="button" aria-label="上一帧">◀ 一帧</button>
+          <input type="range" id="timeline" min="0" value="0" aria-label="对战进度">
+          <button class="secondary" id="next-frame" type="button" aria-label="下一帧">一帧 ▶</button>
+          <output id="timecode">0.00 秒</output>
+        </div>
+        <output id="export-status" class="export-status" aria-live="polite"></output>
+      </section>
+
+      <section class="ledger card" aria-label="战报">
+        <div class="section-head">
+          <h2>擂台战报</h2>
+          <span id="turn">待开战</span>
+        </div>
+        <ol id="log"></ol>
+      </section>
+    </div>
+
+    <aside class="sidebar card" aria-label="联赛与淘汰赛">
+      <div class="section-head">
+        <h2>赛季</h2>
+        <span id="match-count">第 1 天</span>
+      </div>
+      <div id="season-nav"></div>
+      <div id="standings"></div>
+      <div id="bracket"></div>
+      <div id="champion" class="champion" aria-live="polite"></div>
+    </aside>
+  </div>
+  <footer class="site-footer">
+    <span>白砚山 · 斗法录</span>
+    <span>灵珠重制 — WebGL2 / HDR Bloom / GPU Particles</span>
+  </footer>
+</main>
+
+<dialog id="profile" aria-labelledby="profile-title">
+  <div id="profile-content"></div>
+  <form method="dialog"><button class="secondary close" aria-label="关闭档案">×</button></form>
+</dialog>
+
+<dialog id="sparring" aria-labelledby="sparring-title">
+  <h2 id="sparring-title">两人试招</h2>
+  <form id="sparring-form">
+    <label>左侧<select id="sparring-left"></select></label>
+    <label>右侧<select id="sparring-right"></select></label>
+    <p id="sparring-note" aria-live="polite"></p>
+    <button type="submit" class="primary">开始试招</button>
+  </form>
+  <form method="dialog"><button class="secondary close" aria-label="关闭试招选择">×</button></form>
+</dialog>
+
+<!-- APP_JS -->
+</body>
+</html>

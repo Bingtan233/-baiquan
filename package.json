@@ -1,0 +1,17 @@
+{
+  "name": "baiyanshan-doufalu-webgl",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "白砚山 · 斗法录（灵珠重制版）：WebGL2 HDR 渲染的斗法模拟游戏。",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node tests/simulation.test.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

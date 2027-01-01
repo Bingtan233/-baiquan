@@ -1,0 +1,57 @@
+/* 赛季栏：积分榜、赛程、淘汰赛与盟主。 */
+.sidebar { min-width: 0; }
+.sidebar .section-head { padding: 13px 15px; }
+.sidebar .section-head h2 { font-size: 21px; }
+#season-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--ridge); color: var(--dim); font-size: 11px; }
+#season-nav label { display: flex; align-items: center; gap: 4px; }
+#season-nav select { max-width: 138px; padding: 3px 5px; border: 1px solid #514b3c; border-radius: 4px; background: #20251f; font-size: 11px; box-shadow: none; }
+#season-nav .secondary { padding: 4px 7px; border-radius: 5px; font-size: 10px; }
+#season-nav .day-current { color: #f1ddba; white-space: nowrap; }
+.standings-wrap { padding: 8px 11px 9px; border-bottom: 1px solid #41463a; }
+.standings-title, .league-schedule .section-mini { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 2px 6px; color: var(--dim); font-size: 11px; letter-spacing: .08em; }
+.standings-table { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+.standings-table th { padding: 3px 2px; border-bottom: 1px solid #4b4b3e; color: var(--dim); font-weight: 500; text-align: center; white-space: nowrap; }
+.standings-table td { padding: 4px 2px; border-bottom: 1px solid #333a32; text-align: center; white-space: nowrap; }
+.standings-table tr:last-child td { border-bottom: 0; }
+.standings-table th:nth-child(2), .standings-table td:nth-child(2) { padding-left: 4px; text-align: left; }
+.standings-table .pts { color: var(--gold); font-weight: 700; }
+.standings-table .rank { color: #cbbf9c; }
+.standings-table tr.qualified .rank { color: #ffe1b1; }
+.standings-table tbody tr.qualified td { color: #efe4d2; }
+.standings-note { margin-top: 6px; color: var(--dim); font-size: 10px; line-height: 1.55; }
+.league-schedule { padding: 0 11px 7px; border-bottom: 1px solid #41463a; }
+.match-row {
+  display: grid; grid-template-columns: 21px minmax(0, 1fr) 12px minmax(0, 1fr); align-items: center; gap: 5px;
+  width: 100%; min-height: 34px; margin-bottom: 5px; padding: 4px 7px;
+  border: 1px solid #3a4037; border-radius: 5px;
+  color: var(--muted); background: rgba(37, 43, 36, .8); text-align: center; font-size: 12px;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.match-row:not(:disabled):hover { border-color: #b08a5e; background: #30362d; }
+.match-row.active { border-color: #b38054; background: linear-gradient(135deg, #453729, #392e23); color: var(--text); }
+.match-row:disabled, .match-row.locked { opacity: .5; }
+.match-row .num { color: #999481; font-size: 10px; }
+.match-row .won { color: #f0c18b; font-weight: 700; }
+.match-row .lost { color: #9d9a8b; }
+.match-row .score { color: var(--gold); font-size: 11px; font-weight: 700; }
+.match-row.series-row { grid-template-columns: 21px minmax(0, 1fr) 34px minmax(0, 1fr); }
+.group h3 { margin: 9px 3px 6px; color: var(--dim); font-size: 11px; font-weight: 500; letter-spacing: .14em; }
+.series-box { margin-bottom: 8px; }
+.series-games { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 3px 0 4px; }
+.game-chip { padding: 2px 6px; border: 1px solid #4b493c; border-radius: 3px; background: #262a23; color: #cfc7b5; font-size: 10px; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.game-chip:hover { border-color: var(--gold); }
+.game-chip.active { border-color: #d8a769; background: #3b3326; color: #ffe0b0; }
+.game-chip.draw { opacity: .72; }
+.game-chip.upcoming { border-color: #b88b56; background: #3a3023; color: #ffe0b0; }
+#bracket { padding: 10px 12px 11px; }
+#bracket:empty { display: none; }
+.champion { min-height: 55px; margin: 0 12px 12px; padding: 10px 11px; border: 1px solid #65533e; border-radius: 7px; color: var(--gold); background: linear-gradient(130deg, rgba(63, 49, 37, .9), rgba(45, 40, 33, .9)); text-align: center; font-size: 12px; }
+.champion strong { display: block; margin: 5px 0; color: #ffdcaa; font: bold 23px var(--serif); }
+.champion p { margin: 4px 0; }
+.champion .secondary { margin-top: 6px; padding: 5px 9px; font-size: 11px; }
+.champion:empty { display: none; }
+
+@media (max-width: 900px) {
+  .sidebar { margin-top: 2px; }
+  .sidebar .section-head { padding-inline: 13px; }
+}
