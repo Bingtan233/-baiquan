@@ -1,0 +1,67 @@
+/* 设计令牌、重置与排版基线。 */
+:root {
+  color-scheme: dark;
+  --bg: #0b100e;
+  --bg-soft: #101713;
+  --panel: #18201a;
+  --panel-2: #1e271f;
+  --ridge: #333b31;
+  --ridge-soft: #293027;
+  --text: #f3ead9;
+  --muted: #b9b3a2;
+  --dim: #8e8d7c;
+  --gold: #e3b47d;
+  --gold-hi: #ffd9a2;
+  --rust: #a9553d;
+  --rust-hi: #c66e52;
+  --jade: #63c2ae;
+  --ink: #070c0a;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 15px;
+  --radius-sm: 9px;
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .025);
+  --shadow-pop: 0 22px 70px rgba(0, 0, 0, .50);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: #4c4c3d transparent; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font: 14px/1.65 var(--sans);
+  background:
+    radial-gradient(ellipse at 18% -5%, rgba(86, 118, 92, .20), transparent 44%),
+    radial-gradient(ellipse at 100% 8%, rgba(210, 157, 96, .085), transparent 36%),
+    linear-gradient(180deg, #111814 0%, #0c1210 46%, #090d0b 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+button, input, select { font: inherit; color: inherit; }
+button, select, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(227, 180, 125, .28); color: #fff7e6; }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; border-radius: 4px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin-top: 0; }
+img, canvas { max-width: 100%; }
+.noscript { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--bg); color: var(--text); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
